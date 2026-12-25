@@ -426,11 +426,11 @@ a:focus, a:hover {
 }
 .objctbx h4.animate{opacity: 1; transform: translateY(0px);}
 .objctbx h3{
-	font-size:70px;
+	font-size:50px;
 	text-align:left; 
 	color:#4d5f32; 
 	font-weight:300; 
-	line-height:78px;
+	line-height:60px;
 	opacity: 0;
 	transform: translateY(30px);
     transition: opacity 0.9s ease, transform 0.9s ease;
@@ -698,7 +698,7 @@ a:focus, a:hover {
 .lwrftr p.last-child{text-align:right;}
 .deep-blue{background:#f0f0f0; background-image:none;}
 .deep-blue h3{text-transform:uppercase; color:#93bd3d; font-size:40px; line-height:45px;}
-.deep-blue .objctcntnr{grid-template-columns:1.7fr 1fr; gap:130px;}
+.deep-blue .objctcntnr{grid-template-columns:1.7fr 1fr; gap:100px;}
 /* .deep-blue .objctcntnr .objctbx{gap:0;} */
 .deep-blue .objctcntnr .objctbx p{color:#000; font-weight:300; margin-bottom:30px;}
 .visnsctn{background-image:none; background:#FFF;}
@@ -1250,13 +1250,13 @@ a:focus, a:hover {
 }
 .circulr-section{
 	display:grid;
-	grid-template-columns:repeat(4, 1fr);
-	gap:15px;
+	grid-template-columns:repeat(2, 0.6fr);
+	gap:20px;
 	margin-top:30px;
 }
-.circulr-section .card{ justify-content: center; align-items: center;}
-.circulr-section .card p{text-align:center; text-transform:uppercase;}
-.coalsctn#whatSection{min-height:800px;}
+.circulr-section .card{ justify-content: center; align-items: center; flex-direction: row;}
+.circulr-section .card p{text-transform:uppercase;}
+.coalsctn#whatSection{min-height:150vh;}
 .coalsctn#whatSection .ap-bg{top:0;}
 .coalsctn#whatSection .ap-bg img{object-fit:fill; object-position:0;}
 .byndsctn{
@@ -1295,7 +1295,7 @@ a:focus, a:hover {
 .byndsctn .tllbx{border-radius:0 0 10px 10px;}
 .byndsctn .tllbx p{color:#000 !important; font-size:20px; font-weight:700;}
 .deep-green{background:#004400;}
-.govrnanc-row{grid-template-columns:1.5fr 1fr;}
+.govrnanc-row{grid-template-columns:1.5fr 1fr; gap:200px;}
 .govrnanc-row .objctbx h3{
 	color:#93bd3d;
 	font-size:40px;
@@ -1529,7 +1529,8 @@ a:focus, a:hover {
 .reclmdtxtbx.card h3{text-align:left; margin-bottom:10px; color:#93bd3d;}
 .natnlcntnr{background:#FFF;}
 .natnlcntnr .gvrnancsctn{grid-template-columns:1.1fr 3fr;}
-.natnlcntnr .gvrnancsctnbx h1{color:#76a712; font-size:90px; font-weight:400; font-family: "helvetica-neue-lt-pro",sans-serif; }
+.natnlcntnr .gvrnancsctnbx h1{color:#76a712; font-size:90px; font-weight:400; font-family: "helvetica-neue-lt-pro",sans-serif;}
+.natnlcntnr .gvrnancsctnbx{align-items:flex-start;}
 .natnlcntnr .gvrnancsctnbx h2{color:#000;}
 .natnlcntnr .gvrnancsctnbx h3{
 	text-align:left;
@@ -1638,17 +1639,31 @@ a:focus, a:hover {
 .gvrncbx h1{font-family: "helvetica-neue-lt-pro"; color:#5b8407;}
 .jt-section{background:var(--bg);padding:70px 0;min-height:581px;display:flex;align-items:center}
   .jt-wrap{margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:40px}
-  .jt-left{}
 
   .jt-tag{font-size:16px;margin-bottom:10px;font-weight:700;}
   .jt-left h2{font-size:44px;font-weight:400;line-height:1.15;color:var(--accent);margin-bottom:34px; text-align:left;}
   .jt-lead{font-size:20px;line-height:1.5;font-weight:300;margin-bottom:62px; color:#FFF; max-width:550px;}
 
   .jt-cols{display:flex;gap:28px}
-  .jt-col h3{    color: var(--ink);margin-bottom:10px; text-align:left;}
+  .jt-col h3{color: var(--ink);margin-bottom:10px; text-align:left;}
   .jt-col p{color:#FFF;}
 
-  .jt-venn{flex:0 0 auto;width:100%;max-width:400px}
+  .jt-venn{flex:0 0 auto;width:100%;max-width:500px;}
+  .jt-venn img{
+    opacity:0;
+    transform:translateY(90px);
+    transition:opacity 1.3s ease,
+               transform 1.5s cubic-bezier(.22,.61,.36,1);
+    will-change:transform, opacity;
+}
+.jt-venn.in-view img{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@media (prefers-reduced-motion:reduce){
+    .jt-venn img{opacity:1;transform:none;transition:none}
+}
   .jt-venn svg{width:100%;height:auto;display:block}
   .jt-venn text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;text-anchor:middle}
 
@@ -1702,11 +1717,7 @@ a:focus, a:hover {
 	.lowersctn h1{font-size:40px;}
 	.circulr-section{grid-template-columns: repeat(2, 1fr);}
 	.blacksctncntnr h1{font-size:40px;}
-	.blacksctncntnr{
-		/* justify-content: start; */
-        display: flex;
-        flex-direction: column;
-	}
+	.blacksctncntnr{ display: flex; flex-direction: column; }
 	.coalsctn#whatSection .byndsctn h1{font-size:50px;}
 	.natnlcntnr .gvrnancsctn{grid-template-columns:1fr;}
 	.gvrnancsctnbx{gap:30px;}
@@ -1714,6 +1725,7 @@ a:focus, a:hover {
 	.formcontnr{grid-template-columns:1fr;}
 	.formcontnr .gvrnancsctnbx{gap:20px;}
 	.notebx{width:100%;}
+	.govrnanc-row{gap:50px;}
 }
 @media screen and (max-width:767px){
 	.bnnrsctn.innrbnnr .evntbxbnnr { min-height: 50vh;}

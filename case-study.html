@@ -168,7 +168,7 @@
 							<div class="what-content">
 								<div class="ap-card" id="whatCard">
 									<h4 class="greentxt">Field Study</h4>
-									<h2>Just Transition in Practice: Penden Cement, Bhutan</h2>
+									<h2>Just Transition<br class="visible-lg visible-md"> in Practice — <br class="visible-lg visible-md"> Penden Cement, Bhutan</h2>
 									<p class="ap-desc">In 2023, Integro conducted an independent information exchange visit to Penden Cement Authority Ltd., in Gomtu, Samtse District, Bhutan – as a technical field study, to see what a just  transition away from coal actually looks like on the ground.</p>
 								</div>
 							</div>
@@ -266,32 +266,32 @@
 			<div class="col-md-12">
 				<div class="jt-wrap">
 
-    <div class="jt-left">
-      <div class="jt-tag">Just Transition</div>
-      <h2>What Makes a<br>Transition Just?</h2>
-      <p class="jt-lead">A just transition connects environmental recovery with decent work, community well-being and a meaningful voice in decisions.</p>
+					<div class="jt-left">
+					  <div class="jt-tag">Just Transition</div>
+					  <h2>What Makes a<br>Transition Just?</h2>
+					  <p class="jt-lead">A just transition connects environmental recovery with decent work, community well-being and a meaningful voice in decisions.</p>
 
-      <div class="jt-cols">
-        <div class="jt-col">
-          <h3>People</h3>
-          <p>Decent work, reskilling and livelihood support for workers affected by change.</p>
-        </div>
-        <div class="jt-col">
-          <h3>Communities</h3>
-          <p>Participation in decisions, fair access to benefits and stronger local services.</p>
-        </div>
-        <div class="jt-col">
-          <h3>Land</h3>
-          <p>Ecological recovery and safe future uses that support lasting community value.</p>
-        </div>
-      </div>
-    </div>
+					  <div class="jt-cols">
+						<div class="jt-col">
+						  <h3>People</h3>
+						  <p>Decent work, reskilling and livelihood support for workers affected by change.</p>
+						</div>
+						<div class="jt-col">
+						  <h3>Communities</h3>
+						  <p>Participation in decisions, fair access to benefits and stronger local services.</p>
+						</div>
+						<div class="jt-col">
+						  <h3>Land</h3>
+						  <p>Ecological recovery and safe future uses that support lasting community value.</p>
+						</div>
+					  </div>
+					</div>
 
-    <div class="jt-venn">
-      <img src="images/case-study/transition-image.png" class="img-responsive" alt=""/>
-    </div>
+					<div class="jt-venn">
+						<img src="images/case-study/transition-image.png" class="img-responsive" alt=""/>
+					</div>
 
-  </div>
+				</div>
 				<div class="cleafix"></div>
 			</div>
 		</div>
@@ -634,6 +634,25 @@ document.querySelectorAll('.objctbx h4, .objctbx h3, .objctbx p, .prtnrbx h4, .p
     doParallaxWhat();
     window.addEventListener('scroll', doParallaxWhat, { passive: true });
 }
+</script>
+<script>
+(function(){
+    var box=document.querySelector('.jt-venn');
+    if(!box)return;
+    if(!('IntersectionObserver' in window)){box.classList.add('in-view');return;}
+
+    var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+            if(e.intersectionRatio>=0.3){
+                box.classList.add('in-view');       // play
+            }else if(e.intersectionRatio===0){
+                box.classList.remove('in-view');    // reset once fully out of view
+            }
+        });
+    },{threshold:[0,0.3]});
+
+    io.observe(box);
+})();
 </script>
 <!-- InstanceEndEditable -->
 </body>
