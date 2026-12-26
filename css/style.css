@@ -555,6 +555,8 @@ a:focus, a:hover {
     transition: opacity 0.9s ease, transform 0.9s ease;
 }
 .card p.animate{opacity: 1; transform: translateY(0px);}
+.card ul{padding-inline-start:20px;}
+.card ul li{font-family: "helvetica-neue-lt-pro"; color: #333634; margin:10px 0;}
 .fldsctn{background-image:none;}
 .fldsctn .objctcntnr{grid-template-columns:1fr 1fr;}
 .fldsctn h2{
@@ -1477,6 +1479,7 @@ a:focus, a:hover {
 .reclaimedsctn h1{
 	color:#FFF;
 	opacity: 0;
+	font-size:60px;
 	transform: translateY(30px);
     transition: opacity 0.9s ease, transform 0.9s ease;
 }
