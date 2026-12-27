@@ -245,12 +245,12 @@
 	<div class="container">
 		<div class="row">
 			<div class="col-md-12">
-				<h4 class="greentxt">Strategy & planning</h4>
-				<h2>Deciding What the Land Becomes Post Mining</h2>
+				<div><h4 class="greentxt">Strategy & planning</h4>
+				<h2>Deciding What the Land Becomes Post Mining</h2></div>
 				
 				<div class="plningcntnr">
-					<div class="plningcntnrbx">
-						<img src="images/approach/planning-img.png" class="img-responsive" alt=""/>
+					<div class="plningcntnrbx pximg" id="pxBox">
+						<img src="images/approach/planning-img.png" class="img-responsive" id="pxImg" alt=""/>
 					</div>
 					
 					<div class="plningcntnrbx card bordradius">
@@ -289,9 +289,6 @@
 </section>
 
 <section class="cta-section delivrcntnr sectnbx" id="ctaSection">
-	<!-- <div class="cta-stripes" aria-hidden="true">
-        <span></span><span></span><span></span>
-    </div> -->
 	<div class="container">
 		<div class="row">
 			<div class="col-md-12">
@@ -300,11 +297,8 @@
 					<div class="cta-text">
 						<div><h4 class="greentxt">Integrated delivery</h4>
 						<h3>One plan. One team. One accountable outcome.</h3></div>
-						<!-- <hr/> --> 
 						<h4 class="whttxt">07 — Multi-disciplinary Project Integration</h4>
-						<!-- <h2>25 disciplines, coordinated as one accountable system</h2> -->
 						<p>A reclamation project is complex and draws on a specific set of 25 disciplines, not a vague "many hands" description:</p>
-						<!-- <p>Most mining operations source these piecemeal, through separate contractors who never talk to each other. Integro runs them as one coordinated team against one plan, so the data from Reliable Data and the strategy from Closure Planning actually get built — instead of sitting in a report.</p> -->
 					</div>
 					
 					<div class="cta-icon-wrap visible-lg visible-md visible-sm" id="ctaIconWrap">
@@ -665,6 +659,7 @@ document.querySelectorAll('.objctbx h4, .objctbx h3, .objctbx p, .prtnrbx h4, .p
     observer.observe(el);
 });
 </script>
+
 <script type="text/javascript">
 /* ── What Section Parallax ── */
 {
@@ -689,6 +684,35 @@ document.querySelectorAll('.objctbx h4, .objctbx h3, .objctbx p, .prtnrbx h4, .p
     doParallaxWhat();
     window.addEventListener('scroll', doParallaxWhat, { passive: true });
 }
+</script>
+
+<script>
+(function(){
+    var box=document.getElementById('pxBox'), img=document.getElementById('pxImg');
+    if(!box||!img||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+
+    var MAX = 140;        // how far the image moves up/down, in px (try 100 to 200)
+    var ticking = false;
+
+    // make the image taller than its box by exactly the travel distance
+    img.style.top    = -MAX + 'px';
+    img.style.height = 'calc(100% + ' + (MAX*2) + 'px)';
+
+    function update(){
+        var r  = box.getBoundingClientRect();
+        var vh = window.innerHeight;
+        // -1 when the box is just below the screen, +1 when it has just left at the top
+        var p = (r.top + r.height/2 - vh/2) / (vh/2 + r.height/2);
+        p = Math.max(-1, Math.min(1, p));
+        img.style.transform = 'translate3d(0,' + (p * -MAX).toFixed(1) + 'px,0)';
+        ticking = false;
+    }
+    function req(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
+
+    window.addEventListener('scroll', req, {passive:true});
+    window.addEventListener('resize', req);
+    update();
+})();
 </script>
 <!-- InstanceEndEditable -->
 </body>
