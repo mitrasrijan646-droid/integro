@@ -311,28 +311,23 @@ a:focus, a:hover {
 	width: 100%;
     height: 100%;
     object-fit: cover;
-    /* new: fade + zoom-out on load */
-    /* opacity: 0;
-    transform: scale(1.12);
-    animation: bannerReveal 3s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
-    will-change: transform, opacity */
 	opacity: 0;
     transform: scale(1.15);
     animation:
         bannerFade 1.5s ease-out forwards,
         bannerZoom 5s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
 }
-/* @keyframes bannerReveal {
-    0%   { opacity: 0; transform: scale(1.12); }
-    100% { opacity: 1; transform: scale(1); }
-} */
 @keyframes bannerFade {
     to { opacity: 1; }
 }
 @keyframes bannerZoom {
     to { transform: scale(1); }
 }
-
+.bnnrsctn.banner-reset .evntbxbnnr .imgbx img{
+    animation:none;
+    opacity:0;
+    transform:scale(1.15);
+}
 @media (prefers-reduced-motion: reduce) {
     .bnnrsctn .evntbxbnnr .imgbx img {
         animation: none;
@@ -1098,7 +1093,7 @@ a:focus, a:hover {
 	position:relative;
 	z-index:-1;
 }
-.casebannr#whatSection{/* min-height:800px; */ margin-top:0;}
+.casebannr#whatSection{/* min-height:800px; */ margin-top:-15px;}
 .casebannr#whatSection .ap-bg img{object-position:80%;}
 .casebannr .what-content{ position: relative; top:0;}
 .casebannr#whatSection .ap-card{
@@ -1681,7 +1676,7 @@ a:focus, a:hover {
 }
 .jt-venn.in-view img{ opacity:1; transform:translateY(0);}
 .casebanner .evntbxbnnr .imgbx img{transform:none; animation:none; opacity:1;}
-.casebnnrone#whatSection{min-height:800px; margin-top: -190px;}
+.casebnnrone#whatSection{min-height:800px; margin-top: -220px;}
 .casebnnrone .what-content{top: 150px;}
 @media (prefers-reduced-motion:reduce){
     .jt-venn img{opacity:1;transform:none;transition:none;}
@@ -1692,6 +1687,29 @@ a:focus, a:hover {
 
 .apprch-partner{grid-template-columns: 1fr 2fr;}
 .apprch-partner .gvrnancsctnbx{align-items:flex-start;}
+
+/* honeypot: hidden from people, visible to bots */
+.hp-field{position:absolute !important;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+
+/* popup */
+.fm-popup{position:fixed;inset:0;z-index:99999;background:rgba(10,20,4,.65);
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
+.fm-popup.is-open{opacity:1;visibility:visible}
+.fm-popup[hidden]{display:flex}               /* lets the fade work; hidden by opacity */
+.fm-popup-box{background:#fff;color:#14210a;border-radius:14px;max-width:420px;width:100%;
+    padding:34px 28px 28px;text-align:center;transform:translateY(20px) scale(.96);
+    transition:transform .3s cubic-bezier(.22,.61,.36,1);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.fm-popup.is-open .fm-popup-box{transform:none}
+.fm-popup-icon{width:64px;height:64px;border-radius:50%;margin:0 auto 16px;display:flex;
+    align-items:center;justify-content:center;font-size:34px;font-weight:700;color:#fff}
+.fm-popup-icon.success{background:#5b8407}
+.fm-popup-icon.error{background:#c0392b}
+.fm-popup-box h3{font-size:22px;margin:0 0 8px}
+.fm-popup-box p{font-size:15px;line-height:1.55;margin:0 0 22px;color:#444}
+.fm-popup-box button{border:0;border-radius:6px;padding:11px 34px;font-size:15px;cursor:pointer;background:#93bd3d;color:#14210a;font-weight:600}
+.submit-btn[disabled]{opacity:.6;cursor:not-allowed}
+/* popup */
   @media (max-width:860px){
     .jt-wrap{flex-direction:column;align-items:flex-start}
     .jt-left{flex:1 1 auto;max-width:none}
